@@ -1,4 +1,3 @@
-markdown
 # Accounts Receivable (AR) Aging & Cash Flow Analysis
 
 ## 🎯 Project Overview
@@ -10,13 +9,13 @@ This project focuses on analyzing credit sales and accounts receivable data to o
 Slow collection cycles and unmonitored overdue invoices directly impact the company's operational liquidity. The business needs a systematic way to:
 *   Identify total outstanding debt and partition it by risk levels (Aging Buckets).
 *   Track customer payment behaviors (Fully Paid vs. Installments vs. Unpaid).
-*   Pinpoint high-risk debtors who have invoices overdue by more than 90 days.
+*   Pinpoint high-risk debtors who have invoices overdue by 61-90 days.
 
 ---
 
 ## 🛠️ Tech Stack & Methodology
 *   **Database Engine:** PostgreSQL (pgAdmin 4) for advanced data manipulation and masking.
-*   **Data Modeling:** Star Schema design implementation (`fact_ar`, `dim_customers`, `calendar`).
+*   **Data Modeling:** Star Schema design implementation (`fact_accounts_receivable`, `dim_customers`, `dim_calendar`).
 *   **BI & Analytics Platform:** Power BI Desktop & Power Query for ETL and dashboard creation.
 *   **Data Transport:** CSV format for optimized portability between systems.
 
@@ -24,9 +23,9 @@ Slow collection cycles and unmonitored overdue invoices directly impact the comp
 
 ## 📊 Data Modeling (Star Schema)
 To ensure optimal performance and standard data warehousing practices, the dataset was normalized into a Star Schema:
-*   `fact_ar`: Stores transactional fields (`invoice_id`, `gross_amount`, `amount_paid`, `outstanding_balance`,payment_status, aging_bucket).
-*   `dim_customers`: Contains anonymized customer data (`customer_id`, `customer_name`).
-*   `dim_calendar_full`: Handles time intelligence analytics (`date`, `month`, `quarter`, `year`).
+*   `fact_ar`: Stores transactional fields (`invoice_id`, `gross_amount`, `amount_paid`, `outstanding_balance`).
+*   `dim_customers`: Contains anonymized customer data (`customer_id`, `customer_name_masked`).
+*   `dim_calendar_full`: Handles time intelligence analytics (`date )
 
 ---
 
@@ -86,6 +85,7 @@ SELECT
     END AS aging_bucket
 FROM ar_aging_analysis;
 
+
 ## 📈 Power BI Dashboard & Insights
 *(Tip: Take a screenshot of your Power BI dashboard and insert the image here)*
 ![Dashboard Screenshot](ar_dashboard_preview.png)
@@ -96,5 +96,5 @@ FROM ar_aging_analysis;
 3.  **Aging Buckets:** Breakdown of debt segments (Current, 0-30 days, 31-60 days, 61-90 days, >90 days).
 
 ### Actionable Business Recommendations:
-*   **Immediate Action Required:** Customers in the `>90 Days` bucket should be automatically flagged, and further credit approvals must be frozen.
-*   **Proactive Reminders:** Automate notification sequences for accounts entering
+*   **Immediate Action Required:** Customers in the `61-90 Days` bucket should be automatically warned.
+*   **Proactive Reminders:** Automate notification sequences for accounts entering the `31-60 Days` bucket to prevent transition into high-risk categories.
