@@ -33,7 +33,6 @@ To ensure optimal performance and standard data warehousing practices, the datas
 Below is the PostgreSQL script utilizing **CTEs (Common Table Expressions)**, **Conditional Logic (CASE WHEN)**, and date metrics to dynamically calculate the aging days and segment the invoices:
 
 WITH total_payments AS (
-    -- CTE 1: Calculate the total amount paid per invoice
     SELECT 
         invoice_id,
         SUM(amount_paid) AS total_amount_paid
@@ -42,7 +41,6 @@ WITH total_payments AS (
 ),
 
 ar_aging_analysis AS (
-    -- CTE 2: Join receivables fact table with total payments and calculate aging metrics
     SELECT 
         i.invoice_id,
         i.customer_id,
@@ -51,13 +49,12 @@ ar_aging_analysis AS (
         COALESCE(p.total_amount_paid, 0) AS total_amount_paid,
         (i.gross_amount - COALESCE(p.total_amount_paid, 0)) AS outstanding_balance,
         
-        -- Calculate Days Past Due (DPD) dynamically in PostgreSQL
         (CURRENT_DATE - i.invoice_date) AS days_past_due
     FROM fact_accounts_receivable i
     LEFT JOIN total_payments p ON i.invoice_id = p.invoice_id
 )
 
--- Main Query: Determine Payment Status and Categorize into AR Aging Buckets
+
 SELECT 
     invoice_id,
     customer_id,
@@ -66,7 +63,6 @@ SELECT
     total_amount_paid,
     outstanding_balance,
     
-    -- Conditional Logic for Payment Status
     CASE 
         WHEN outstanding_balance = 0 THEN 'Fully Paid'
         WHEN outstanding_balance > 0 AND total_amount_paid > 0 THEN 'Installment'
@@ -75,7 +71,7 @@ SELECT
     
     days_past_due,
     
-    -- Standard Industry AR Aging Buckets for Power BI Slicers
+   
     CASE 
         WHEN outstanding_balance = 0 THEN 'Current'
         WHEN days_past_due <= 30 THEN '0-30 Days'
