@@ -34,6 +34,7 @@ To ensure optimal performance and standard data warehousing practices, the datas
 Below is the PostgreSQL script utilizing **CTEs (Common Table Expressions)**, **Conditional Logic (CASE WHEN)**, and date metrics to dynamically calculate the aging days and segment the invoices:
 
 WITH total_payments AS ( 
+
     SELECT 
         invoice_id,
         SUM(amount_paid) AS total_amount_paid
@@ -41,6 +42,7 @@ WITH total_payments AS (
     GROUP BY invoice_id
 ),
 ar_aging_analysis AS (
+
     SELECT 
         i.invoice_id,
         i.customer_id,
@@ -54,6 +56,7 @@ ar_aging_analysis AS (
     FROM fact_accounts_receivable i
     LEFT JOIN total_payments p ON i.invoice_id = p.invoice_id
 )
+
 SELECT 
     invoice_id,
     customer_id,
