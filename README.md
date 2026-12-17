@@ -10,7 +10,7 @@ This project focuses on analyzing credit sales and accounts receivable data to o
 Slow collection cycles and unmonitored overdue invoices directly impact the company's operational liquidity. The business needs a systematic way to:
 *   Identify total outstanding debt and partition it by risk levels (Aging Buckets).
 *   Track customer payment behaviors (Fully Paid vs. Installments vs. Unpaid).
-*   Pinpoint high-risk debtors who have invoices overdue by more than 90 days.
+*   Pinpoint high-risk debtors who have invoices overdue by 61-90 days.
 
 ---
 
@@ -33,17 +33,14 @@ To ensure optimal performance and standard data warehousing practices, the datas
 ## 💻 Advanced SQL Implementation
 Below is the PostgreSQL script utilizing **CTEs (Common Table Expressions)**, **Conditional Logic (CASE WHEN)**, and date metrics to dynamically calculate the aging days and segment the invoices:
 
-WITH total_payments AS (
-    
+WITH total_payments AS ( 
     SELECT 
         invoice_id,
         SUM(amount_paid) AS total_amount_paid
     FROM fact_accounts_receivable
     GROUP BY invoice_id
 ),
-
 ar_aging_analysis AS (
-    
     SELECT 
         i.invoice_id,
         i.customer_id,
@@ -57,8 +54,6 @@ ar_aging_analysis AS (
     FROM fact_accounts_receivable i
     LEFT JOIN total_payments p ON i.invoice_id = p.invoice_id
 )
-
-
 SELECT 
     invoice_id,
     customer_id,
@@ -67,7 +62,6 @@ SELECT
     total_amount_paid,
     outstanding_balance,
     
-    
     CASE 
         WHEN outstanding_balance = 0 THEN 'Fully Paid'
         WHEN outstanding_balance > 0 AND total_amount_paid > 0 THEN 'Installment'
@@ -75,7 +69,6 @@ SELECT
     END AS payment_status,
     
     days_past_due,
-    
     
     CASE 
         WHEN outstanding_balance = 0 THEN 'Current'
@@ -95,5 +88,5 @@ FROM ar_aging_analysis;
 3.  **Aging Buckets:** Breakdown of debt segments (Current, 0-30 days, 31-60 days, 61-90 days, >90 days).
 
 ### Actionable Business Recommendations:
-*   **Immediate Action Required:** Customers in the `>90 Days` bucket should be automatically flagged, and further credit approvals must be frozen.
+*   **Immediate Action Required:** Customers in the 61-90 Days` bucket should be warned.
 *   **Proactive Reminders:** Automate notification sequences for accounts entering
