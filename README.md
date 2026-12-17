@@ -92,4 +92,4 @@ FROM ar_aging_analysis;
 
 ### Actionable Business Recommendations:
 *   **Immediate Action Required:** Customers in the 61-90 Days` bucket should be warned.
-*   **Proactive Reminders:** Automate notification sequences for accounts entering
+*   **Proactive Reminders:** Automate notification sequences for accounts entering 61-90 Days
