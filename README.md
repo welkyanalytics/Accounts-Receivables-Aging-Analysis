@@ -88,7 +88,7 @@ FROM ar_aging_analysis;
 
 ## 📈 Power BI Dashboard & Insights
 *(Tip: Take a screenshot of your Power BI dashboard and insert the image here)*
-![Dashboard Screenshot](link-to-your-screenshot-image.png)
+![Dashboard Screenshot](ar_dashboard_preview.png)
 
 ### Key Metrics Tracked:
 1.  **Total Outstanding Balance:** The absolute sum of uncollected credits.
